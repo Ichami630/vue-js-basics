@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUpdated, onUnmounted } from 'vue'
 import Modal from './components/Modal.vue'
 
 const title = 'my first Vue project'
@@ -19,13 +19,32 @@ const toggleModal = () => {
 }
 
 const products = ref([])
+const count = ref(0)
+const timer = ref(null)
 
 onMounted(async () => {
   const res =  await fetch('https://dummyjson.com/products')
-  products.value = res.json()
+  products.value = await res.json()
   console.log('component is now in the DOM')
   console.log('products:', products.value)
+
+  // Starting the timer
+  timer.value = setInterval(() => {
+    count.value++ // Changing count triggers an update every second
+    console.log('Tick:', count.value)
+  }, 1000)
 }) 
+
+onUpdated(()=> {
+  console.log('the DOM has been patched and updated')
+})
+
+
+onUnmounted(()=> {
+  // cleanup to prevent memory leaks
+  clearInterval(timer.value)
+  console.log('component is gone, timer cleared')
+})
 </script>
 
 <template>
