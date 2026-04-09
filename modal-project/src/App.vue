@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import Modal from './components/Modal.vue'
 
 const title = 'my first Vue project'
@@ -17,6 +17,15 @@ const handleClick = () => {
 const toggleModal = () => {
   showModal.value = !showModal.value
 }
+
+const products = ref([])
+
+onMounted(async () => {
+  const res =  await fetch('https://dummyjson.com/products')
+  products.value = res.json()
+  console.log('component is now in the DOM')
+  console.log('products:', products.value)
+}) 
 </script>
 
 <template>
