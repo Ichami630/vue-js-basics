@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue | Ichami</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        .box {
+            padding: 100px 0;
+            width: 400px;
+            text-align: center;
+            background: #ddd;
+            margin: 20px;
+            display: inline-block;
+        }
+        .fav {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h4>Hello Vue</h4>
+
+    <div id="app">
+        <!-- attribute binding -->
+        <a :href="url">google</a>
+        <div v-if="showBooks">
+            <!-- <h4>{{ title }} - {{ author }} - {{ age }}</h4>
+
+            <button @click="age++" type="button">increment age</button>
+            <button @click="age--" type="button">decrease age</button>
+            <div @click="changeTitle('The matching end')">change author</div>
+
+            <br><br><br> -->
+            <ul>
+                <li v-for="book in books" :class="{ fav: book.isFav }" @click="toggleBookFav(book)">
+                    <h3>{{ book.title }}</h3>
+                    <p>{{ book.author }}</p>
+                </li>
+            </ul>
+        </div>
+        <button @click="toggleShowBooks">
+            {{ showBooks ? 'Hide Books' : 'Show Books' }}
+        </button>
+        <div v-show="showBooks">currently showing books</div>
+
+        <!-- mouse events -->
+        <div class="box" @mouseover="handleEvent">mouseOver (enter)</div>
+        <div class="box" @mouseleave="handleEvent">mouseleave</div>
+        <div class="box" @dblclick="handleEvent">double click</div>
+        <div class="box" @mousemove="handleMouseMove">Position - {{ x}} {{ y }}</div>
+
+        <!-- computed -->
+        <h4>Favourite books</h4>
+        <ul>
+            <li v-for="book in filteredBooks" :class="{ fav: book.isFav }" @click="toggleBookFav(book)">
+                <h3>{{ book.title }}</h3>
+                <p>{{ book.author }}</p>
+            </li>
+        </ul>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
