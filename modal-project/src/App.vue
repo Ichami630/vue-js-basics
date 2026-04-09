@@ -26,6 +26,9 @@ const toggleModal = () => {
   <button @click="handleClick">click me</button> -->
   <Modal v-show="showModal" title="Users Modal" theme="salex" @close="toggleModal">
     <p>This is a modal that has support for a slot</p>
+    <template v-slot:links>
+      <a href="#">Sign up</a><a href="#">Login</a>
+    </template>
   </Modal>
   <button v-show="!showModal" @click="toggleModal">
     show modal

@@ -15,7 +15,10 @@
   <div class="backdrop" @click.self="closeModal">
     <div class="modal" :class="{sale: theme === 'sale'}">
       <h1>{{ title }}</h1>
-      <slot></slot>
+      <slot>Default content</slot>
+      <div class="actions">
+        <slot name="links"></slot>
+      </div>
       <button @click="closeModal" class="close-modal">close</button>
     </div>
   </div>
@@ -42,6 +45,21 @@
   border-radius: 10px;
   text-align: center;
 }
+
+.modal .actions {
+    text-align: center;
+    margin: 30px 0 10px 0;
+}
+
+.modal .actions a {
+    color: #333;
+    padding: 8px;
+    border: 1px solid #000;
+    border-radius: 40px;
+    text-decoration: none;
+    margin: 10px;
+}
+
 
 .modal.sale {
     color: blue;
